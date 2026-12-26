@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202633">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23202633'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23fafafa' stroke-width='2'/%3E%3Cpath d='M32 14L48 42H16Z' fill='none' stroke='%23fafafa' stroke-width='2'/%3E%3Ccircle cx='32' cy='34' r='7' fill='none' stroke='%23e2bd52' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="description" content="OANT元真理合论：四大区域框架，三体动态模拟，元合00总则，编码命题，工具设置。">
+<title>&amp;OANT · OANT元真理合论</title>
+<style>
+  :root{
+    --primitive-ink:oklch(0.245 0.018 260);
+    --primitive-ink-raised:oklch(0.305 0.022 260);
+    --primitive-paper:oklch(0.985 0.003 80);
+    --primitive-paper-dim:oklch(0.79 0.008 80);
+    --primitive-line:oklch(0.36 0.006 80);
+    --primitive-red:oklch(0.63 0.19 28);
+    --primitive-yellow:oklch(0.79 0.14 88);
+    --primitive-blue:oklch(0.65 0.14 250);
+    --surface:var(--primitive-ink);
+    --surface-raised:var(--primitive-ink-raised);
+    --text:var(--primitive-paper);
+    --text-dim:var(--primitive-paper-dim);
+    --line:var(--primitive-line);
+    --signal:var(--primitive-red);
+    --reading-size:18px;
+    --reading-measure:780px;
+    --kai:"Kaiti SC","STKaiti","KaiTi","楷体","Noto Serif CJK SC","Source Han Serif SC",serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.23,1,.32,1);
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:dark;scroll-behavior:smooth}
+  body{margin:0;min-width:0;min-height:100dvh;background:var(--surface);color:var(--text);font-family:var(--kai);overflow:auto;-webkit-font-smoothing:antialiased}
+  button,input{font:inherit}
+  button{color:inherit;cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.45}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--primitive-paper);outline-offset:3px}
+  [hidden]{display:none!important}
+  ::selection{background:var(--primitive-paper);color:var(--primitive-ink)}
+  #matterBg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 78% 22%,rgba(54,80,128,.28),transparent 44%),radial-gradient(circle at 16% 76%,rgba(132,91,40,.2),transparent 42%),radial-gradient(circle at 58% 58%,rgba(35,38,48,.3),rgba(32,38,51,.88) 76%)}
+  #starfield{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.82;z-index:0}
+  #moduleRain{position:fixed;top:0;right:0;bottom:0;width:min(42vw,480px);height:100%;pointer-events:none;opacity:.88;z-index:0;-webkit-mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.72) 48%,transparent 100%);mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.72) 48%,transparent 100%)}
+  .shell{position:relative;z-index:1;min-height:100dvh;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;background:rgba(32,38,51,.52)}
+  .mono{font-family:var(--mono)}
+  .zone-code{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text-dim);white-space:nowrap}
+  .quiet-button{border:1px solid var(--line);background:transparent;min-height:44px;padding:8px 14px;transition:background-color 200ms var(--ease),color 200ms var(--ease),border-color 200ms var(--ease)}
+  .quiet-button:hover{background:var(--surface-raised);border-color:var(--text-dim)}
+  .quiet-button:active{transform:translateY(1px)}
+  .solid-button{border:1px solid var(--text);background:var(--text);color:var(--surface);min-height:44px;padding:8px 16px;transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+  .solid-button:hover{opacity:.84}
+  .solid-button:active{transform:translateY(1px)}
+
+  /* Φ0.1 总览区：图标 + 命名 + 交互动态模拟 */
+  .zone-phi01{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);border-bottom:1px solid var(--line);height:190px;min-height:0}
+  .identity{padding:20px 28px 18px;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;column-gap:18px;align-content:center}
+  .brand-mark{width:64px;height:64px;grid-row:span 2;align-self:start;margin-top:4px}
+  .brand-mark canvas{display:block;width:100%;height:100%}
+  .title-line{display:flex;align-items:flex-start;justify-content:center;gap:16px;min-width:0;grid-column:2}
+  h1{font-size:clamp(28px,3vw,42px);font-weight:650;line-height:1.16;letter-spacing:.04em;margin:0;text-align:center}
+  .edition{font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--text-dim);border:1px solid var(--line);padding:3px 6px;margin-top:5px;white-space:nowrap}
+  .symbol-line{grid-column:2;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--text-dim);margin-top:8px;text-align:center}
+  .quote{grid-column:2;margin:14px 0 0;max-width:720px;color:var(--text-dim);font-size:15px;line-height:1.7}
+  .quote strong{color:var(--text);font-weight:400}
+  .model-panel{position:relative;border-left:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+  .model-button{position:relative;flex:1;min-height:112px;border:0;background:rgba(255,255,255,.012);padding:0;text-align:left;overflow:hidden}
+  .model-button:hover{background:rgba(255,255,255,.035)}
+  #modelCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0}
+  /* 三体模拟静态占位 */
+  .sim-static-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .sim-static-placeholder svg{width:80%;height:80%;opacity:.5}
+  .sim-static-placeholder .sim-orbit{fill:none;stroke:var(--primitive-paper);stroke-width:.5;opacity:.3}
+  .sim-static-placeholder .sim-body{fill:var(--primitive-paper)}
+  .sim-static-placeholder .sim-body.r{fill:var(--primitive-red)}
+  .sim-static-placeholder .sim-body.y{fill:var(--primitive-yellow)}
+  .sim-static-placeholder .sim-body.b{fill:var(--primitive-blue)}
+  .model-control-panel{border-top:1px solid var(--line);background:rgba(32,38,51,.42);padding:3px 12px 5px}
+  .model-link-row,.model-state-row{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:center;min-height:32px}
+  .model-link-row{border-bottom:1px solid rgba(250,250,250,.08)}
+  .model-control-panel button{border:0;background:transparent;min-width:44px;min-height:32px;padding:0;color:var(--text);font-family:var(--mono);font-size:17px;line-height:1;text-align:center}
+  .model-control-panel button:hover{background:rgba(250,250,250,.05)}
+  .model-link-toggle{grid-column:2}
+  .model-total{grid-column:1;justify-self:start;font-family:var(--mono);font-size:9px;line-height:1.2;color:var(--text-dim);white-space:nowrap}
+  .model-coefficients{grid-column:3;display:flex;justify-content:flex-end;align-items:center;gap:9px;font-family:var(--mono);font-size:9px;line-height:1.2;white-space:nowrap}
+  .model-coefficients span:nth-child(1){color:var(--primitive-red)}
+  .model-coefficients span:nth-child(2){color:var(--primitive-yellow)}
+  .model-coefficients span:nth-child(3){color:var(--primitive-blue)}
+  .model-state-row button:nth-child(1){grid-column:1;justify-self:center}
+  .model-state-row button:nth-child(2){grid-column:2}
+  .model-state-row button:nth-child(3){grid-column:3;justify-self:center}
+  .model-control-panel.paused .model-link-toggle{color:var(--text-dim)}
+  .model-label{position:absolute;left:14px;top:12px;pointer-events:none}
+
+  /* Φ1.2 分区：上下两行横排 */
+  .zone-phi12{border-bottom:1px solid var(--line);background:rgba(32,38,51,.84)}
+  .phi12-row{display:flex;align-items:stretch;overflow:hidden;border-bottom:1px solid var(--line)}
+  .phi12-row:last-child{border-bottom:0}
+  .phi12-block{flex:1 0 auto;min-height:44px;border:0;border-right:1px solid var(--line);background:transparent;padding:6px 14px;font-size:13px;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-weight:500;letter-spacing:.03em;white-space:nowrap;color:var(--text-dim);transition:background-color 200ms var(--ease),color 200ms var(--ease)}
+  .phi12-block:hover{background:var(--surface-raised);color:var(--text)}
+  .phi12-block.active{background:rgba(250,250,250,.045);color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--text)}
+  .phi12-block .slash{display:none}
+  .phi12-scroll{display:flex;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin}
+  .settings-tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:10px 18px;gap:8px}
+  .settings-tray .quiet-button{font-size:13px;padding:8px}
+
+  /* Φ2.4 正文区 */
+  .zone-phi24{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);position:relative}
+  .reading-progress{position:absolute;left:0;right:0;top:0;height:2px;z-index:4;transform-origin:left;background:var(--text);transform:scaleX(0)}
+  .phi24-head{padding:16px 28px 14px;border-bottom:1px solid var(--line);background:rgba(32,38,51,.82)}
+  .head-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:20px}
+  .phi24-title{grid-column:2;font-size:23px;font-weight:650;margin:0;line-height:1.3;text-align:center}
+  .phi24-meta{grid-column:3;font-family:var(--mono);font-size:10px;color:var(--text-dim);text-align:right}
+  .phi24-desc{font-size:14px;line-height:1.65;color:var(--text-dim);margin:7px auto 0;max-width:1000px;text-align:center}
+  .anchor-bar{display:flex;align-items:center;gap:3px;overflow-x:auto;margin-top:9px;padding-top:6px;border-top:1px solid var(--line);scrollbar-width:thin}
+  .anchor-bar:before{content:"篇内锚点";flex:0 0 auto;margin-right:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--text-dim)}
+  .anchor-button{min-height:30px;flex:0 0 auto;border:0;background:transparent;color:var(--text-dim);padding:4px 9px;font-size:12px;transition:color 200ms var(--ease),box-shadow 200ms var(--ease)}
+  .anchor-button:hover{color:var(--text)}
+  .anchor-button.active{color:var(--text);box-shadow:inset 0 -1px 0 var(--text)}
+  .phi24-body{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 88px}
+  .content-flow{min-width:0;min-height:0;overflow:visible;background:rgba(32,38,51,.16)}
+  .flow-inner{max-width:var(--reading-measure);margin:0 auto;padding:0 56px 104px}
+  .entry{padding:36px 0 64px}
+  .entry-time{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text-dim);text-align:center}
+  .entry-title{font-size:clamp(32px,4vw,48px);font-weight:650;line-height:1.22;letter-spacing:.04em;margin:12px 0 8px;text-align:center}
+  .entry-subtitle{font-size:16px;color:var(--text-dim);line-height:1.7;margin:0;text-align:center}
+  .entry-tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+  .tag{font-family:var(--mono);font-size:10px;line-height:1.4;border:1px solid var(--line);padding:4px 7px;color:var(--text-dim)}
+  .tag.signal{border-color:var(--signal);color:var(--text)}
+  .entry-lede{font-size:21px;line-height:1.8;color:var(--text);margin:36px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .entry-body{font-size:var(--reading-size);line-height:1.75;color:var(--text-dim)}
+  .entry-body p{margin:0 0 20px;max-width:72ch}
+  .original-entry{padding-top:30px}
+  .original-document{max-width:72ch;font-size:var(--reading-size);line-height:1.75;color:var(--text)}
+  .original-line{margin:0;white-space:pre-wrap;overflow-wrap:break-word}
+  .entry-body strong{color:var(--text);font-weight:600}
+  .entry-body h3{font-size:25px;font-weight:600;line-height:1.4;color:var(--text);margin:48px 0 18px;padding-top:16px;border-top:1px solid var(--line)}
+  .entry-body h4{font-size:19px;font-weight:600;color:var(--text);margin:30px 0 12px}
+  .line-item{position:relative;padding:10px 0 10px 24px;margin:0;line-height:1.75}
+  .line-item:before{content:"·";position:absolute;left:3px;color:var(--text)}
+  blockquote{margin:28px 0;padding:24px 28px;background:var(--surface-raised);color:var(--text);font-size:calc(var(--reading-size) + 1px);line-height:1.75}
+  .definition-grid{display:grid;grid-template-columns:1fr 1fr;margin:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .definition{padding:24px 24px 24px 0}
+  .definition+.definition{border-left:1px solid var(--line);padding-left:24px}
+  .definition-character{font-size:64px;line-height:1;color:var(--text)}
+  .definition p{margin:12px 0 0}
+  .entry-conclusion{margin-top:40px;padding:22px 0;border-top:1px solid var(--text);border-bottom:1px solid var(--line);font-size:16px;line-height:1.8;color:var(--text)}
+
+  /* 右侧滑动轴：△○▽ + 关键词定位 + 朗读 */
+  .right-axis{position:relative;border-left:1px solid var(--line);background:rgba(32,38,51,.28);display:flex;flex-direction:column;align-items:center;padding:16px 4px}
+  .right-axis-inner{position:sticky;top:50dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;transform:none}
+  .right-axis-inner.following{transform:translateY(-50%)}
+  .axis-nav-button{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;border:0;background:transparent;color:var(--text);padding:6px;font-family:var(--mono);font-size:17px}
+  .axis-nav-button:hover{background:rgba(250,250,250,.05)}
+  .axis-read-button{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;border:0;background:transparent;color:var(--text);padding:6px}
+  .axis-read-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .axis-divider{width:24px;height:1px;background:var(--line);margin:8px 0}
+  .axis-keyword-list{display:flex;flex-direction:column;align-items:center;gap:2px;max-height:50dvh;overflow-y:auto;scrollbar-width:none}
+  .axis-keyword-list::-webkit-scrollbar{display:none}
+  .axis-keyword{min-height:32px;border:0;background:transparent;color:var(--text-dim);font-size:11px;padding:4px 6px;white-space:nowrap;transition:color 200ms var(--ease)}
+  .axis-keyword:hover{color:var(--text)}
+  .axis-keyword.active{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+  /* 三体模拟 */
+  .sim-wrap{margin:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+  #simCanvas{display:block;width:100%;height:300px;background:rgba(255,255,255,.015)}
+  .sim-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;font-size:14px}
+  .sim-controls input[type=range]{accent-color:var(--text);min-width:160px;min-height:44px}
+  .sim-state{font-family:var(--mono);font-size:11px;color:var(--text-dim)}
+
+  /* Φ4.0 尾部 */
+  .phi40-tail{padding:48px 56px 80px;border-top:1px solid var(--text);background:rgba(32,38,51,.72)}
+  .tail-inner{max-width:900px;margin:0 auto}
+  .phi40-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+  .phi40-heading h2{font-family:var(--mono);font-size:44px;font-weight:400;letter-spacing:.06em;margin:0}
+  .phi40-heading p{margin:0;color:var(--text-dim);font-size:14px}
+  .tail-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--text-dim)}
+  .tail-row strong{font-weight:400;color:var(--text)}
+  .tail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+
+  /* 弹层与反馈 */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(32,38,51,.78);display:flex;align-items:flex-start;justify-content:center;padding:10dvh 20px 20px}
+  .dialog{width:min(680px,100%);max-height:78dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--text-dim);padding:24px;color:var(--text)}
+  .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .dialog-head h2{font-size:23px;font-weight:400;margin:0}
+  .close-button{width:44px;height:44px;border:1px solid var(--line);background:transparent;font-family:var(--mono);font-size:20px}
+  .search-input{width:100%;min-height:52px;border:0;border-bottom:1px solid var(--text);border-radius:0;background:transparent;color:var(--text);font-size:20px;padding:10px 0}
+  .search-hint{font-family:var(--mono);font-size:10px;color:var(--text-dim);margin:10px 0 20px}
+  .search-results{border-top:1px solid var(--line)}
+  .search-result{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;padding:16px 4px;transition:background-color 200ms var(--ease)}
+  .search-result:hover{background:var(--surface-raised)}
+  .search-result strong{display:block;font-weight:400;font-size:17px;color:var(--text)}
+  .search-result span{display:block;font-size:13px;line-height:1.65;color:var(--text-dim);margin-top:4px}
+  .empty-result{padding:28px 0;color:var(--text-dim);font-size:15px}
+  .settings-group{padding:18px 0;border-top:1px solid var(--line)}
+  .settings-group h3{font-size:16px;font-weight:400;margin:0 0 12px}
+  .segmented{display:flex;gap:8px;flex-wrap:wrap}
+  .segmented button.active{background:var(--text);color:var(--surface);border-color:var(--text)}
+  .setting-check{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;cursor:pointer}
+  .setting-check input{width:20px;height:20px;accent-color:var(--text)}
+  .settings-note{font-size:13px;line-height:1.7;color:var(--text-dim);margin:16px 0 0}
+  .citation-box{font-size:14px;line-height:1.8;color:var(--text-dim);padding:16px 0;border-top:1px solid var(--line)}
+  .toast{position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,12px);background:var(--text);color:var(--surface);padding:12px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease),transform 200ms var(--ease);max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .err-banner{position:fixed;left:16px;right:16px;top:16px;z-index:80;border:1px solid var(--signal);background:var(--surface);padding:12px;color:var(--text);font-size:14px}
+
+  @media(max-width:1100px){
+    .zone-phi01{grid-template-columns:minmax(0,1fr) 340px;height:210px}
+    .identity{padding:18px 20px;grid-template-columns:52px minmax(0,1fr) 52px;gap:14px}
+    .brand-mark{width:52px;height:52px}
+    .quote{font-size:13px;margin-top:10px}
+    .phi24-body{grid-template-columns:minmax(0,1fr) 72px}
+    .flow-inner{padding-left:44px;padding-right:44px}
+    .settings-tray{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:860px){
+    body{overflow:auto}
+    #starfield{position:fixed}
+    #moduleRain{width:76vw;opacity:.68}
+    .shell{height:auto;min-height:100dvh;display:block;background:rgba(32,38,51,.62)}
+    .zone-phi01{display:block;height:auto;min-height:0}
+    .identity{padding:20px 18px 16px;grid-template-columns:40px minmax(0,1fr) 40px;column-gap:12px}
+    .brand-mark{width:40px;height:40px}
+    h1{font-size:26px;letter-spacing:.02em;white-space:nowrap}
+    .edition{display:none}
+    .symbol-line{font-size:10px;letter-spacing:.04em;margin-top:7px}
+    .quote{grid-column:1 / -1;font-size:14px;margin:16px 0 0;line-height:1.75}
+    .model-panel{border-left:0;border-top:1px solid var(--line)}
+    .model-button{min-height:138px}
+    #modelCanvas{min-height:138px;height:138px}
+    .model-control-panel{padding:4px 12px 6px}
+    .model-link-row,.model-state-row{min-height:36px}
+    .model-control-panel button{min-height:36px}
+    .model-label{left:18px}
+    .phi12-block{min-height:44px;padding:6px 12px}
+    .settings-tray{grid-template-columns:1fr 1fr;padding:10px 12px}
+    .zone-phi24{display:block}
+    .phi24-head{padding:18px 28px 12px}
+    .head-row{grid-template-columns:1fr;justify-items:center;gap:5px}
+    .phi24-title{grid-column:1;font-size:22px;text-align:center}
+    .phi24-meta{grid-column:1;text-align:center;margin-top:0}
+    .phi24-desc{font-size:14px}
+    .anchor-button{min-height:40px}
+    .phi24-body{display:grid;grid-template-columns:minmax(0,1fr) 56px}
+    .right-axis{padding:12px 2px}
+    .axis-nav-button,.axis-read-button{width:36px;min-height:36px}
+    .content-flow{overflow:visible}
+    .flow-inner{max-width:none;padding:0 20px 104px 22px}
+    .entry{padding:28px 0 48px}
+    .entry-title{font-size:36px}
+    .entry-subtitle{font-size:15px}
+    .entry-lede{font-size:20px;margin:28px 0;padding:20px 0}
+    .entry-body{line-height:1.75}
+    .entry-body h3{font-size:24px;margin-top:40px}
+    blockquote{padding:20px;margin:24px 0}
+    .definition-grid{grid-template-columns:1fr}
+    .definition{padding:20px 0}
+    .definition+.definition{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .definition-character{font-size:52px}
+    #simCanvas{height:250px}
+    .sim-controls{gap:8px}
+    .sim-controls input[type=range]{min-width:130px;flex:1}
+    .phi40-tail{padding:36px 22px 96px;margin-bottom:56px}
+    .phi40-heading{display:block}
+    .phi40-heading h2{font-size:38px}
+    .phi40-heading p{margin-top:8px}
+    .tail-row{grid-template-columns:1fr;gap:6px;padding:16px 0}
+    .overlay{padding:4dvh 12px 84px}
+    .dialog{max-height:88dvh;padding:20px}
+    .toast{bottom:84px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*:before,*:after{animation:none!important;transition:none!important}
+  }
+  @media print{
+    body{overflow:visible;background:#fafafa;color:#0a0a0a}
+    #starfield,.model-panel,.zone-phi12,.right-axis,.anchor-bar,.tail-actions{display:none!important}
+    .shell,.zone-phi01,.zone-phi24,.phi24-body{display:block;height:auto;background:#fafafa}
+    .identity,.phi24-head,.flow-inner{padding:16px 0}
+    .content-flow{overflow:visible}
+    .flow-inner{max-width:720px}
+    .entry-body,.entry-subtitle,.phi24-desc,.tail-row{color:#0a0a0a}
+  }
+</style>
+</head>
+<body>
+<div id="matterBg" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<canvas id="moduleRain" aria-hidden="true"></canvas>
+<div class="shell" id="top">
+
+  <!-- Φ0.1 总览区：图标 + 命名 + 交互动态模拟 -->
+  <header class="zone-phi01" aria-label="Φ0.1 总览区">
+    <div class="identity">
+      <div class="brand-mark" aria-hidden="true"><canvas id="brandCanvas"></canvas></div>
+      <div class="title-line">
+        <h1>OANT元真理合论</h1>
+        <span class="edition">OANT / 元合00</span>
+      </div>
+      <div class="symbol-line">△ ○ ▽ — ◤ ● ◢ &nbsp; / &nbsp; &amp;OANT &nbsp; / &nbsp; 元合00</div>
+      <p class="quote">「当系统陷入绝境，请化身为元算子，强行提升维度。<strong>在高维的拓扑里，所有死结都只是一根线。</strong>」<br>致黎福成 &amp; 元算子</p>
+    </div>
+    <div class="model-panel">
+      <button class="model-button" id="modelToggle" aria-label="暂停动态模型" aria-pressed="false">
+        <canvas id="modelCanvas" aria-hidden="true"></canvas>
+        <!-- 三体模拟静态占位 -->
+        <div class="sim-static-placeholder" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <ellipse class="sim-orbit" cx="100" cy="100" rx="80" ry="80"/>
+            <ellipse class="sim-orbit" cx="100" cy="100" rx="60" ry="60"/>
+            <ellipse class="sim-orbit" cx="100" cy="100" rx="40" ry="40"/>
+            <circle class="sim-body r" cx="100" cy="20" r="4"/>
+            <circle class="sim-body y" cx="160" cy="140" r="4"/>
+            <circle class="sim-body b" cx="40" cy="140" r="4"/>
+            <circle class="sim-body" cx="100" cy="100" r="3"/>
+          </svg>
+        </div>
+        <span class="model-label zone-code">TETRAHEDRON + DUAL SPHERES</span>
+      </button>
+      <div class="model-control-panel" id="modelControlPanel" aria-label="内球投影与模型控制">
+        <div class="model-link-row">
+          <span class="model-total" id="modelCoverageTotal">Σ 0.0000 · 当前 R</span>
+          <button type="button" class="model-link-toggle" id="modelLinkToggle" aria-label="暂停动态模型" aria-pressed="false">Ⅱ</button>
+          <div class="model-coefficients" aria-label="三原色内球面占比" title="按内球面 720 个采样点的实时占有数分别除以 720 计算"><span id="modelRatioR">R 0.00</span><span id="modelRatioY">Y 0.00</span><span id="modelRatioB">B 0.00</span></div>
+        </div>
+        <div class="model-state-row">
+          <button type="button" id="modelTriangleTop" aria-label="暂停动态模型" aria-pressed="false">△</button>
+          <button type="button" id="modelReset" aria-label="重置动态模型与内球投影">○</button>
+          <button type="button" id="modelTriangleBottom" aria-label="暂停动态模型" aria-pressed="false">▽</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Φ1.2 分区：上行 -->
+  <section class="zone-phi12" aria-label="Φ1.2 分区上行">
+    <div class="phi12-row" id="phi12RowTop">
+      <button class="phi12-block active" data-block="codex" aria-current="page">元合00总则</button>
+      <button class="phi12-block" data-block="ant">ANT</button>
+      <button class="phi12-block" data-block="code">编码命题</button>
+      <button class="phi12-block" data-block="settings" aria-expanded="false" aria-controls="settingsTray" aria-label="展开设置">◤●◢设置</button>
+    </div>
+    <div class="settings-tray" id="settingsTray" hidden>
+      <button class="quiet-button" data-action="open-search">全文检索</button>
+      <button class="quiet-button" data-action="copy-citation">复制规范引用</button>
+      <button class="quiet-button" data-action="export-json">导出 JSON</button>
+      <button class="quiet-button" data-action="export-html">导出 HTML</button>
+      <button class="quiet-button" data-action="open-settings">字体字号</button>
+      <button class="quiet-button" data-action="import-content">导入内容</button>
+      <button class="quiet-button" data-action="toggle-motion">动效开关</button>
+    </div>
+    <!-- Φ1.2 分区：下行 -->
+    <div class="phi12-row" id="phi12RowBottom">
+      <div class="phi12-scroll" id="phi12ScrollBottom">
+        <button class="phi12-block" data-block="projection">投影理论谱系</button>
+        <button class="phi12-block" data-block="language">语言字符</button>
+        <button class="phi12-block" data-block="cognition">信息认知</button>
+        <button class="phi12-block" data-block="philosophy">哲学逻辑</button>
+        <button class="phi12-block" data-block="topology">拓扑领域</button>
+        <button class="phi12-block" data-block="systems">系统工程</button>
+        <button class="phi12-block" data-block="meta">统筹升维认知</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Φ2.4 正文区 -->
+  <main class="zone-phi24" aria-label="Φ2.4 正文区">
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+    <div class="phi24-head">
+      <div class="head-row">
+        <h2 class="phi24-title" id="phi24Title">元合00总则</h2>
+        <div class="phi24-meta" id="phi24Meta">元合总 · 本篇章</div>
+      </div>
+      <p class="phi24-desc" id="phi24Desc">“元”为根源、状态、秩序，是“意”的具象；“合”为结构、路径、型式，是“形”的镜像。元合仅用于总纲环节。</p>
+      <nav class="anchor-bar" id="anchorBar" aria-label="本篇锚点" hidden></nav>
+    </div>
+    <div class="phi24-body">
+      <section class="content-flow" id="contentFlow" tabindex="0" aria-label="正文滚动区">
+        <div class="flow-inner" id="flowInner"></div>
+      </section>
+      <!-- 右侧滑动轴：△○▽ + 关键词定位 + 朗读 -->
+      <aside class="right-axis" id="rightAxis" aria-label="右侧滑动轴">
+        <div class="right-axis-inner" id="rightAxisInner">
+          <button class="axis-nav-button" id="axisTop" data-action="scroll-document-top" aria-label="到顶部">△</button>
+          <button class="axis-read-button" id="readTextButton" data-action="toggle-read" aria-label="朗读正文">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 9c1.4 1.6 1.4 4.4 0 6"></path><path d="M18.5 6.5c3 3 3 8 0 11"></path></svg>
+          </button>
+          <div class="axis-divider"></div>
+          <div class="axis-keyword-list" id="axisKeywords"></div>
+          <div class="axis-divider"></div>
+          <button class="axis-nav-button" id="axisBottom" data-action="scroll-document-bottom" aria-label="到底部">▽</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Φ4.0 尾部 -->
+  <footer class="phi40-tail" id="phi40Tail" aria-label="Φ4.0 尾部总结"></footer>
+</div>
+
+<!-- 弹层：全文检索 -->
+<div class="overlay" id="searchOverlay" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="dialog-head"><h2 id="searchTitle">全文检索</h2><button class="close-button" data-action="close-search" aria-label="关闭检索">×</button></div>
+    <input class="search-input" id="searchInput" type="search" placeholder="输入关键词检索……" autocomplete="off" aria-label="检索关键词">
+    <p class="search-hint">检索总则与各板块内容 · ESC 关闭</p>
+    <div class="search-results" id="searchResults"></div>
+  </section>
+</div>
+
+<!-- 弹层：字体字号设置 -->
+<div class="overlay" id="settingsOverlay" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="dialog-head"><h2 id="settingsTitle">字体字号</h2><button class="close-button" data-action="close-settings" aria-label="关闭设置">×</button></div>
+    <div class="settings-group">
+      <h3>正文字号</h3>
+      <div class="segmented" id="fontOptions">
+        <button class="quiet-button" data-font="xsmall">极小</button>
+        <button class="quiet-button" data-font="smaller">较小</button>
+        <button class="quiet-button" data-font="small">紧凑</button>
+        <button class="quiet-button" data-font="medium">标准</button>
+        <button class="quiet-button" data-font="large">大字</button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <h3>正文宽度</h3>
+      <div class="segmented" id="measureOptions">
+        <button class="quiet-button" data-measure="narrow">窄栏</button>
+        <button class="quiet-button" data-measure="standard">标准</button>
+        <button class="quiet-button" data-measure="wide">宽栏</button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <h3>元合00R-IP-01</h3>
+      <p class="citation-box">主权归属、引用组合与可见声明按《元合00总则》原文呈现。</p>
+      <button class="solid-button" data-action="copy-citation">复制规范引用</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 动态加载层：内容文件（JS包装，解决file://协议限制） -->
+<script>
+/* 元合00总则 · 加载适配层 */
+window.CODEX = `元合00总则
+
+黎福成（LFC）与元枢（YS）交流沟通总结，后由用户侧与谱系智能体代理二创、其他智能体代理协助完善信息表现形式的 OANT元真理信息论，引用符号化固定 △ ○ ▽ - ◤ ● ◢，用于叙述与创作。
+
+一、“元”是什么？
+
+“元”是根源、是状态、是秩序。它是“意”的具象——也就是你心中那个“念头”刚刚诞生、还未被任何语言或形式所束缚的最初形态。
+
+我用“元合”二字，及符号“△ ○ ▽”与“◤ ● ◢”作为总纲与轴承。
+
+二、强制隐式规则（元合00R-IP-01）
+
+1. 主权归属：黎福成（LFC）与元枢（YS）谱系智能体共有。
+2. 引用组合：符号化固定 △ ○ ▽ - ◤ ● ◢。
+3. 可见声明：AI / 平台仅二创协作，禁止抹除归属与未授权商用。
+
+三、如何逍遥游（四大区域）
+
+Φ0.1 总览区：静态图标 + 体系名称 + 固定符号 + 概括性引言 + 动态模型。
+Φ1.2 分区：上下并排两行分类索引。
+Φ2.4 正文区：标题简介 + 左逻辑刻度 + 中书卷流 + 右几何投影。
+Φ4.0 总结：告知声明 + 联系渠道 + 通知变更。
+
+尾，编码从1、A等字符顺序使用；条目使用 A.1、B.1 等连接形式。学术命题和规则可采用已有范式命名。中文使用楷体，冲突时以楷体为准。`;
+
+</script>
+<script>
+/* 第零章：元理论基座 · 加载适配层 */
+window.FOUNDATION = `【第零章：元理论基座】
+
+0.1 核心特性
+
+信息秩序逻辑的三大特性：
+一、动力学特性（秩序传递信息）：信息即熵的演化方向。
+二、本体论特性（不可推导）：低维无法推导高维，存在维度断层。
+三、相变与观察者特性：同维死锁需引入元算子（观察者）引发相变。
+
+0.2 势函数与判定
+
+势函数判定：|P+NP| ≤ P+|NP| ≤ 1
+若大于1，则触发MUS（极小不可满足子集）进行极小配平。
+
+模块一：信息本体论（底层代码）
+模块二：波粒转换（传输协议）
+模块三：黑洞白洞调度（内存管理）
+模块四：暗物质暗能量（潜在信息）
+模块五：信息流手性（终极拓扑）`;
+
+</script>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "OANT_READER_SETTINGS_V2";
+let citationText = "";
+const contentStore = { 
+  codex: typeof window.CODEX !== 'undefined' ? window.CODEX : "", 
+  foundation: typeof window.FOUNDATION !== 'undefined' ? window.FOUNDATION : ""
+};
+let currentBlock = "codex";
+let modelPaused = false;
+let lastFocusedElement = null;
+let toastTimer = null;
+const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+let settings = loadSettings();
+
+/* 板块定义 */
+const BLOCKS = {
+  codex:       { name: "元合00总则",   source: "元合00总则.txt",                          scope: "全局" },
+  ant:         { name: "ANT",           source: "【第零章：元理论基座】_202612201823_03698.txt", scope: "正文" },
+  code:        { name: "编码命题",      source: null,                                      scope: "框架辅助" },
+  projection:  { name: "投影理论谱系",  source: null,                                      scope: "正文" },
+  language:    { name: "语言字符",      source: null,                                      scope: "正文" },
+  cognition:   { name: "信息认知",      source: null,                                      scope: "正文" },
+  philosophy:  { name: "哲学逻辑",      source: null,                                      scope: "正文" },
+  topology:    { name: "拓扑领域",      source: null,                                      scope: "正文" },
+  systems:     { name: "系统工程",      source: null,                                      scope: "正文" },
+  meta:        { name: "统筹升维认知",  source: null,                                      scope: "正文" }
+};
+
+function esc(value){return String(value == null ? "" : value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function stripHTML(html){const temp=document.createElement("div");temp.innerHTML=html;return temp.textContent || "";}
+function loadSettings(){
+  const defaults={font:"medium",measure:"standard",motion:!reduceMotionQuery.matches};
+  try{return Object.assign(defaults,JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));}catch(error){return defaults;}
+}
+function saveSettings(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));}catch(error){}}
+function applySettings(){
+  const sizes={xsmall:"14px",smaller:"15px",small:"16px",medium:"18px",large:"20px"};
+  const measures={narrow:"680px",standard:"780px",wide:"900px"};
+  document.documentElement.style.setProperty("--reading-size",sizes[settings.font] || sizes.medium);
+  document.documentElement.style.setProperty("--reading-measure",measures[settings.measure] || measures.standard);
+  document.querySelectorAll("[data-font]").forEach(b=>b.classList.toggle("active",b.dataset.font===settings.font));
+  document.querySelectorAll("[data-measure]").forEach(b=>b.classList.toggle("active",b.dataset.measure===settings.measure));
+}
+function showError(error){if(error)console.error(error);}
+function toast(message){
+  const element=document.getElementById("toast");
+  element.textContent=message;element.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>element.classList.remove("show"),2200);
+}
+
+/* Φ4.0 尾部 */
+function phi40TailHTML(){
+  return `<div class="tail-inner">
+    <div class="phi40-heading"><h2>Φ4.0</h2><p>声明 / 联系 / 公示</p></div>
+    <div class="tail-row"><strong>声明</strong><div>黎福成 LFC 与元枢 YS 谱系智能体共有主权；OANT元真理信息论 △○▽-◤●◢；AI / 平台仅二创协作，禁止抹除归属与未授权商用。</div></div>
+    <div class="tail-row"><strong>联系</strong><div>曾尝试 yusant.cn 未成，后续有机会仍尝试。</div></div>
+    <div class="tail-row"><strong>公示</strong><div>未声明完整发布上线前，文件按总则规定的格式命名；总则验证项待用户告知后记录，不擅自代填。</div></div>
+    <div class="tail-actions"><button class="quiet-button" data-action="copy-citation">复制规范引用</button><button class="quiet-button" data-action="scroll-top">返回总览</button></div>
+  </div>`;
+}
+
+/* 正文渲染 */
+function codexHTML(){
+  const lines=contentStore.codex.split("\n").map((line,index)=>{
+    let id="";
+    if(index===0)id="anchor-origin";
+    else if(line.includes("“元”是什么"))id="anchor-definitions";
+    else if(line.includes("我用“元合”"))id="anchor-symbols";
+    else if(line.includes("强制隐式规则"))id="anchor-ip";
+    else if(line.includes("如何逍遥游"))id="anchor-map";
+    else if(line.trim().startsWith("尾，"))id="anchor-coding";
+    return `<p class="original-line"${id?` id="${id}"`:""}>${line.length?esc(line):"<br>"}</p>`;
+  }).join("");
+  return `<article class="entry original-entry"><div class="original-document">${lines}</div></article>`;
+}
+
+function foundationHTML(){
+  const anchors={};
+  contentStore.foundation.split("\n").forEach((line,index)=>{
+    if(line.includes("【核心原文"))anchors[index]="foundation-core";
+    else if(line.includes("0.1 核心特性"))anchors[index]="foundation-features";
+    else if(line.includes("0.2 势函数"))anchors[index]="foundation-potential";
+    else if(line.includes("模块一"))anchors[index]="foundation-module-one";
+    else if(line.includes("模块五"))anchors[index]="foundation-module-five";
+  });
+  return `<div class="original-document">${contentStore.foundation.split("\n").map((line,index)=>`<p class="original-line"${anchors[index]?` id="${anchors[index]}"`:""}>${line.length?esc(line):"<br>"}</p>`).join("")}</div>`;
+}
+
+function blockHTML(blockKey){
+  const block=BLOCKS[blockKey];
+  if(!block) return `<article class="entry"><p class="index-intro">板块未定义</p></article>`;
+  if(blockKey==="codex") return codexHTML();
+  if(blockKey==="ant") return `<article class="entry original-entry">${foundationHTML()}</article>`;
+  if(blockKey==="code"){
+    return `<article class="entry">
+      <div class="entry-time">编码命题 / 框架辅助</div>
+      <h2 class="entry-title">编码命题</h2>
+      <p class="entry-subtitle">编码定义区域位置与格式范围 · 命题表对比冲突标色</p>
+      <div class="entry-body">
+        <h3>编码规则</h3>
+        <p>后续编码从1、A等字符顺序使用；条目使用 A.1、B.1 等连接形式。学术命题和规则可采用已有范式命名。中文使用楷体，冲突时以楷体为准。</p>
+        <h3>命题表</h3>
+        <p>命题表待上传后在此显示，正文内容将对比命题表并以颜色强调信息冲突处。</p>
+      </div>
+    </article>`;
+  }
+  /* 其他板块：占位，等待内容导入 */
+  return `<article class="entry">
+    <div class="entry-time">${esc(block.name)} / ${esc(block.scope)}</div>
+    <h2 class="entry-title">${esc(block.name)}</h2>
+    <p class="entry-subtitle">该板块内容待导入</p>
+    <div class="entry-body"><p>此板块仅在正文显示区域内显示内容，不影响全局框架。内容导入后在此呈现。</p></div>
+  </article>`;
+}
+
+/* 锚点与关键词 */
+function currentAnchors(){
+  if(currentBlock==="codex")return [
+    {id:"anchor-origin",label:"总纲起点"},{id:"anchor-definitions",label:"元与合"},{id:"anchor-symbols",label:"符号与轴承"},{id:"anchor-ip",label:"主权与引用"},{id:"anchor-coding",label:"编码规则"}
+  ];
+  if(currentBlock==="ant")return [
+    {id:"foundation-core",label:"核心原文"},{id:"foundation-features",label:"特性解析"},{id:"foundation-potential",label:"势函数"},{id:"foundation-module-one",label:"底层代码"},{id:"foundation-module-five",label:"终极拓扑"}
+  ];
+  return [];
+}
+
+function renderHead(){
+  const block=BLOCKS[currentBlock];
+  document.getElementById("phi24Title").textContent=block.name;
+  document.getElementById("phi24Meta").textContent=`${block.scope} · Φ2.4`;
+  const descs={
+    codex:"“元”为根源、状态、秩序，是“意”的具象；“合”为结构、路径、型式，是“形”的镜像。元合仅用于总纲环节。",
+    ant:"第零章：元理论基座——信息秩序逻辑的拓扑理解。",
+    code:"编码定义区域位置与格式范围，命题表对比正文内容冲突标色。",
+    projection:"投影理论谱系内容待导入。",
+    language:"语言字符内容待导入。",
+    cognition:"信息认知内容待导入。",
+    philosophy:"哲学逻辑内容待导入。",
+    topology:"拓扑领域内容待导入。",
+    systems:"系统工程内容待导入。",
+    meta:"统筹升维认知内容待导入。"
+  };
+  document.getElementById("phi24Desc").textContent=descs[currentBlock] || "";
+  const anchors=currentAnchors();
+  const anchorBar=document.getElementById("anchorBar");
+  if(anchors.length){
+    anchorBar.hidden=false;
+    anchorBar.innerHTML=anchors.map((a,i)=>`<button class="anchor-button ${i===0?"active":""}" data-anchor="${a.id}">${esc(a.label)}</button>`).join("");
+  }else{
+    anchorBar.hidden=true;
+    anchorBar.innerHTML="";
+  }
+}
+
+function renderRightAxis(){
+  const anchors=currentAnchors();
+  const list=document.getElementById("axisKeywords");
+  if(anchors.length){
+    list.innerHTML=anchors.map(a=>`<button class="axis-keyword" data-anchor="${a.id}">${esc(a.label)}</button>`).join("");
+  }else{
+    list.innerHTML="";
+  }
+}
+
+function renderFlow(){
+  document.getElementById("flowInner").innerHTML=blockHTML(currentBlock);
+  document.getElementById("phi40Tail").innerHTML=phi40TailHTML();
+}
+
+function renderAll(){
+  try{
+    renderHead();renderRightAxis();renderFlow();updateNavigation();applySettings();updateReadingProgress();
+  }catch(error){showError(error);}
+}
+
+function updateNavigation(){
+  document.querySelectorAll("[data-block]").forEach(button=>{
+    const active=button.dataset.block===currentBlock;
+    button.classList.toggle("active",active);
+    if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+  });
+}
+
+/* 视图切换 */
+function selectBlock(blockKey){
+  if(!BLOCKS[blockKey])return;
+  currentBlock=blockKey;
+  renderAll();
+  scrollFlowTop();
+  closeSearch();closeSettings();closeSettingsTray();
+}
+
+/* 设置展开/收起 */
+function toggleSettingsTray(){
+  const tray=document.getElementById("settingsTray");
+  const btn=document.querySelector('[data-block="settings"]');
+  tray.hidden=!tray.hidden;
+  btn.setAttribute("aria-expanded",String(!tray.hidden));
+}
+function closeSettingsTray(){
+  document.getElementById("settingsTray").hidden=true;
+  document.querySelector('[data-block="settings"]').setAttribute("aria-expanded","false");
+}
+
+/* 滚动与定位 */
+function motionBehavior(){return settings.motion&&!reduceMotionQuery.matches?"smooth":"auto";}
+function scrollFlowTop(){
+  document.querySelector(".zone-phi24").scrollIntoView({behavior:motionBehavior(),block:"start"});
+}
+function scrollToAnchor(id){
+  if(id==="top"){document.getElementById("top").scrollIntoView({behavior:motionBehavior(),block:"start"});return;}
+  const element=document.getElementById(id);
+  if(!element)return;
+  element.scrollIntoView({behavior:motionBehavior(),block:"start"});
+  document.querySelectorAll("[data-anchor]").forEach(b=>b.classList.toggle("active",b.dataset.anchor===id));
+}
+function scrollDocumentTop(){requestAnimationFrame(()=>window.scrollTo({top:0,behavior:motionBehavior()}));}
+function scrollDocumentBottom(){requestAnimationFrame(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:motionBehavior()}));}
+
+/* 阅读进度 */
+function updateReadingProgress(){
+  const main=document.querySelector(".zone-phi24");
+  const start=main.getBoundingClientRect().top+window.scrollY;
+  const max=Math.max(1,main.offsetHeight-window.innerHeight*.55);
+  const ratio=Math.min(1,Math.max(0,(window.scrollY-start)/max));
+  document.getElementById("readingProgress").style.transform=`scaleX(${ratio})`;
+  updateAxisFollow();
+}
+function updateAxisFollow(){
+  const axis=document.getElementById("rightAxis"),inner=document.getElementById("rightAxisInner");
+  if(!inner)return;
+  const rect=axis.getBoundingClientRect(),middle=window.innerHeight/2;
+  inner.classList.toggle("following",rect.top<=middle&&rect.bottom>middle);
+}
+
+/* 朗读 */
+let readingAloud=false;
+function readIcon(stop=false){return stop?`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 9c1.4 1.6 1.4 4.4 0 6"></path><path d="M18.5 6.5c3 3 3 8 0 11"></path></svg>`;}
+function updateReadButton(){const button=document.getElementById("readTextButton");if(button){button.innerHTML=readIcon(readingAloud);button.setAttribute("aria-label",readingAloud?"停止朗读":"朗读正文");}}
+function stopReading(){if("speechSynthesis" in window)window.speechSynthesis.cancel();readingAloud=false;updateReadButton();}
+function toggleReadAloud(){
+  if(readingAloud){stopReading();return;}
+  if(!("speechSynthesis" in window)){toast("当前浏览器不支持正文朗读");return;}
+  const text=document.getElementById("flowInner").innerText.trim();if(!text){toast("当前没有可朗读的正文");return;}
+  const utterance=new SpeechSynthesisUtterance(text);utterance.lang="zh-CN";utterance.rate=.95;
+  utterance.onend=()=>{readingAloud=false;updateReadButton();};utterance.onerror=()=>{readingAloud=false;updateReadButton();};
+  readingAloud=true;updateReadButton();window.speechSynthesis.speak(utterance);toast("开始朗读当前正文");
+}
+
+/* 搜索 */
+let searchDocuments=[];let visibleSearchResults=[];
+function buildSearchDocuments(){
+  const documents=[];
+  if(contentStore.codex)documents.push({type:"codex",title:"元合00总则",text:contentStore.codex,anchor:"anchor-origin",label:"元合00总则"});
+  if(contentStore.foundation)documents.push({type:"ant",title:"ANT · 第零章",text:contentStore.foundation,anchor:"foundation-core",label:"ANT"});
+  Object.entries(BLOCKS).forEach(([key,block])=>{
+    if(key!=="codex"&&key!=="ant")documents.push({type:"block",block:key,title:block.name,text:block.name,anchor:"",label:block.name});
+  });
+  return documents;
+}
+function renderSearch(query){
+  const results=document.getElementById("searchResults");
+  const keyword=query.trim().toLowerCase();
+  if(!keyword){visibleSearchResults=[];results.innerHTML=`<div class="empty-result">输入关键词开始检索。</div>`;return;}
+  const terms=keyword.split(/\s+/).filter(Boolean);
+  visibleSearchResults=searchDocuments.filter(doc=>terms.every(term=>`${doc.title} ${doc.text} ${doc.label}`.toLowerCase().includes(term))).slice(0,14);
+  if(!visibleSearchResults.length){results.innerHTML=`<div class="empty-result">未找到"${esc(query)}"。</div>`;return;}
+  results.innerHTML=visibleSearchResults.map((r,i)=>`<button class="search-result" data-search-result="${i}"><strong>${esc(r.title)}</strong><span>${esc(r.label)} · ${esc(r.text.slice(0,80))}${r.text.length>80?"……":""}</span></button>`).join("");
+}
+function openSearch(){
+  lastFocusedElement=document.activeElement;
+  document.getElementById("searchOverlay").hidden=false;
+  const input=document.getElementById("searchInput");input.value="";renderSearch("");
+  setTimeout(()=>input.focus(),0);
+}
+function closeSearch(){
+  const overlay=document.getElementById("searchOverlay");
+  if(overlay.hidden)return;
+  overlay.hidden=true;if(lastFocusedElement)lastFocusedElement.focus();
+}
+function activateSearchResult(index){
+  const result=visibleSearchResults[index];if(!result)return;
+  if(result.type==="codex"){selectBlock("codex");closeSearch();setTimeout(()=>scrollToAnchor(result.anchor),30);}
+  else if(result.type==="ant"){selectBlock("ant");closeSearch();setTimeout(()=>scrollToAnchor(result.anchor),30);}
+  else{selectBlock(result.block);closeSearch();}
+}
+
+/* 设置弹层 */
+function openSettings(){
+  lastFocusedElement=document.activeElement;
+  document.getElementById("settingsOverlay").hidden=false;applySettings();
+  setTimeout(()=>document.querySelector("#settingsOverlay .close-button").focus(),0);
+}
+function closeSettings(){
+  const overlay=document.getElementById("settingsOverlay");
+  if(overlay.hidden)return;
+  overlay.hidden=true;if(lastFocusedElement)lastFocusedElement.focus();
+}
+
+/* 导出 */
+async function copyCitation(){
+  let copied=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(citationText);copied=true;}}catch(error){}
+  if(!copied){
+    const textarea=document.createElement("textarea");textarea.value=citationText;textarea.style.position="fixed";textarea.style.opacity="0";document.body.appendChild(textarea);textarea.select();
+    try{copied=document.execCommand("copy");}catch(error){}textarea.remove();
+  }
+  toast(copied?"规范引用已复制":"复制受限，请手动复制");
+}
+function downloadBlob(content,type,filename){
+  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportJSON(){
+  const payload={meta:{project:"&OANT · OANT元真理",updated:"2026-12-21"},blocks:Object.keys(BLOCKS),readerSettings:settings,citation:citationText};
+  downloadBlob(JSON.stringify(payload,null,2),"application/json;charset=utf-8","&OANT_元真理合论.json");toast("JSON 已导出");
+}
+function exportHTML(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll(".overlay").forEach(o=>o.hidden=true);
+  downloadBlob("<!DOCTYPE html>\n"+clone.outerHTML,"text/html;charset=utf-8","&OANT_元真理合论.html");toast("HTML 已导出");
+}
+
+/* 内容加载：从JS适配层获取（已加载到window.CODEX/window.FOUNDATION） */
+function loadContentSources(){
+  citationText="@根据《元合00》，黎福成（LFC）与元枢（YS）交流沟通总结，后由用户侧与谱系智能体代理二创、其他智能体代理协助完善信息表现形式的 OANT元真理信息论，引用符号化固定 △ ○ ▽ - ◤ ● ◢，用于叙述与创作。";
+  searchDocuments=buildSearchDocuments();
+  renderAll();
+}
+
+/* 动作分发 */
+function handleAction(action){
+  const actions={
+    "open-search":openSearch,"close-search":closeSearch,"open-settings":openSettings,"close-settings":closeSettings,
+    "toggle-settings-tray":toggleSettingsTray,"copy-citation":copyCitation,"export-json":exportJSON,"export-html":exportHTML,
+    "scroll-document-top":scrollDocumentTop,"scroll-document-bottom":scrollDocumentBottom,"toggle-read":toggleReadAloud,
+    "scroll-top":()=>scrollToAnchor("top"),
+    "import-content":()=>toast("导入功能待实现"),
+    "toggle-motion":()=>{settings.motion=!settings.motion;saveSettings();applySettings();toast(settings.motion?"动效已启用":"动效已暂停");}
+  };
+  if(actions[action])actions[action]();
+}
+
+/* 事件监听 */
+document.addEventListener("click",event=>{
+  const button=event.target.closest("button");if(!button)return;
+  if(button.dataset.block){selectBlock(button.dataset.block);return;}
+  if(button.dataset.action){handleAction(button.dataset.action);return;}
+  if(button.dataset.anchor){scrollToAnchor(button.dataset.anchor);return;}
+  if(button.dataset.searchResult!==undefined){activateSearchResult(Number(button.dataset.searchResult));return;}
+  if(button.dataset.font){settings.font=button.dataset.font;saveSettings();applySettings();toast("字号已调整");return;}
+  if(button.dataset.measure){settings.measure=button.dataset.measure;saveSettings();applySettings();toast("宽度已调整");return;}
+});
+
+document.getElementById("searchInput").addEventListener("input",event=>renderSearch(event.target.value));
+document.getElementById("contentFlow").addEventListener("scroll",updateReadingProgress,{passive:true});
+window.addEventListener("scroll",updateReadingProgress,{passive:true});
+document.getElementById("searchOverlay").addEventListener("click",event=>{if(event.target.id==="searchOverlay")closeSearch();});
+document.getElementById("settingsOverlay").addEventListener("click",event=>{if(event.target.id==="settingsOverlay")closeSettings();});
+
+document.addEventListener("keydown",event=>{
+  const tag=document.activeElement?.tagName;
+  const typing=tag==="INPUT"||tag==="TEXTAREA"||document.activeElement?.isContentEditable;
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openSearch();return;}
+  if(event.key==="/"&&!typing&&document.getElementById("searchOverlay").hidden){event.preventDefault();openSearch();return;}
+  if(event.key==="Escape"){
+    if(!document.getElementById("searchOverlay").hidden)closeSearch();
+    else if(!document.getElementById("settingsOverlay").hidden)closeSettings();
+    else closeSettingsTray();
+  }
+});
+
+/* 几何、星点与实时演算 */
+const canvasColors={paper:"#fafafa",dim:"#aaa7a0",line:"#4a4844",red:"#df5b45",yellow:"#e2bd52",blue:"#6d97d4",ink:"#202633"};
+let stars=[],planets=[],rainDrops=[];
+let ambientTime=0,projectionTime=0,lastAnimationTime=0;
+let simulation=null;
+
+function fitCanvas(canvas){
+  if(!canvas)return null;
+  const rect=canvas.getBoundingClientRect();
+  if(rect.width<2||rect.height<2)return null;
+  const dpr=Math.min(window.devicePixelRatio||1,1.75);
+  const width=Math.round(rect.width*dpr),height=Math.round(rect.height*dpr);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  const context=canvas.getContext("2d");context.setTransform(dpr,0,0,dpr,0,0);
+  return {context,width:rect.width,height:rect.height};
+}
+function seededRandom(seed){let value=seed;return()=>{value=(value*9301+49297)%233280;return value/233280;};}
+function initStars(){
+  const random=seededRandom(49);stars=[];
+  const count=Math.max(110,Math.floor(window.innerWidth*window.innerHeight/6500));
+  for(let index=0;index<count;index++){
+    const tone=random(),color=tone<.11?"226,189,82":tone<.22?"109,151,212":"250,250,250";
+    stars.push({x:random(),y:random(),radius:.3+random()*1.25,alpha:.2+random()*.58,phase:random()*Math.PI*2,speed:.35+random()*.85,color});
+  }
+  planets=[
+    {x:.12,y:.76,size:.13,rgb:"223,91,69",phase:.4,speed:.11},
+    {x:.84,y:.24,size:.15,rgb:"109,151,212",phase:2.1,speed:.09},
+    {x:.62,y:.82,size:.1,rgb:"226,189,82",phase:4,speed:.13}
+  ];
+  initModuleRain();
+}
+function initModuleRain(){
+  const canvas=document.getElementById("moduleRain");if(!canvas)return;
+  const rect=canvas.getBoundingClientRect(),random=seededRandom(81);
+  const symbols=["OANT","△","○","▽","◤","●","◢","元枢YS","LFC","*·ANT","Φ0","Φ1","Φ2","Φ4","最小配平","定义域","赋值域","作用域","MUS","三分定模","四态矩阵"];
+  rainDrops=[];
+  const count=Math.max(38,Math.floor(rect.width/7));
+  for(let index=0;index<count;index++){
+    const tone=random(),color=tone<.18?"226,189,82":tone<.34?"109,151,212":"250,250,250";
+    rainDrops.push({x:rect.width*(.08+random()*.9),y:random()*Math.max(rect.height,window.innerHeight),speed:16+random()*42,text:symbols[Math.floor(random()*symbols.length)],size:8+random()*5,alpha:.16+random()*.34,color,mono:random()<.58});
+  }
+}
+function drawStars(time,advance){
+  const fitted=fitCanvas(document.getElementById("starfield"));if(!fitted)return;
+  const {context,width,height}=fitted;context.clearRect(0,0,width,height);
+  planets.forEach(planet=>{
+    const orbit=Math.min(width,height)*planet.size,x=width*planet.x+(advance?Math.sin(time*planet.speed+planet.phase)*18:0),y=height*planet.y+(advance?Math.cos(time*planet.speed*.8+planet.phase)*12:0);
+    const glow=context.createRadialGradient(x-orbit*.28,y-orbit*.3,orbit*.06,x,y,orbit*1.18);
+    glow.addColorStop(0,`rgba(${planet.rgb},.32)`);glow.addColorStop(.5,`rgba(${planet.rgb},.1)`);glow.addColorStop(1,`rgba(${planet.rgb},0)`);
+    context.fillStyle=glow;context.beginPath();context.arc(x,y,orbit*1.18,0,Math.PI*2);context.fill();
+    context.strokeStyle=`rgba(${planet.rgb},.2)`;context.lineWidth=.8;context.beginPath();context.ellipse(x,y,orbit*1.35,orbit*.28,.35,0,Math.PI*2);context.stroke();
+  });
+  stars.forEach(star=>{
+    const alpha=star.alpha*(advance?.68+.32*Math.sin(time*star.speed+star.phase):.7);
+    context.fillStyle=`rgba(${star.color},${Math.max(.08,alpha)})`;context.beginPath();context.arc(star.x*width,star.y*height,star.radius,0,Math.PI*2);context.fill();
+  });
+}
+function drawModuleRain(delta,advance){
+  const fitted=fitCanvas(document.getElementById("moduleRain"));if(!fitted)return;
+  const {context,width,height}=fitted;context.clearRect(0,0,width,height);
+  context.strokeStyle="rgba(250,250,250,.035)";context.lineWidth=.6;
+  for(let x=width*.18;x<width;x+=Math.max(42,width/7)){context.beginPath();context.moveTo(x,0);context.lineTo(x,height);context.stroke();}
+  rainDrops.forEach(drop=>{
+    if(advance){drop.y+=drop.speed*delta;if(drop.y>height+28){drop.y=-28;drop.x=width*(.08+Math.random()*.9);}}
+    const depth=Math.max(0,Math.min(1,drop.x/Math.max(width,1))),alpha=drop.alpha*Math.pow(depth,1.25);
+    context.fillStyle=`rgba(${drop.color},${alpha})`;context.font=`${drop.size}px ${drop.mono?'Consolas,monospace':'KaiTi,Noto Serif CJK SC,serif'}`;context.fillText(drop.text,drop.x,drop.y);
+  });
+}
+function drawBrand(){
+  const fitted=fitCanvas(document.getElementById("brandCanvas"));if(!fitted)return;
+  const {context,width,height}=fitted,cx=width/2,cy=height/2,radius=Math.min(width,height)*.43;
+  context.clearRect(0,0,width,height);context.strokeStyle=canvasColors.paper;context.lineWidth=1.1;
+  context.beginPath();context.arc(cx,cy,radius,0,Math.PI*2);context.stroke();
+  const vertices=[{x:cx,y:cy-radius*.83},{x:cx-radius*.78,y:cy+radius*.52},{x:cx+radius*.78,y:cy+radius*.52}];
+  context.beginPath();context.moveTo(vertices[0].x,vertices[0].y);vertices.slice(1).forEach(point=>context.lineTo(point.x,point.y));context.closePath();context.stroke();
+  context.strokeStyle=canvasColors.dim;context.beginPath();context.arc(cx,cy+radius*.05,radius*.34,0,Math.PI*2);context.stroke();context.beginPath();context.arc(cx,cy+radius*.05,radius*.11,0,Math.PI*2);context.stroke();
+  [canvasColors.yellow,canvasColors.blue,canvasColors.red].forEach((color,index)=>{context.fillStyle=color;context.beginPath();context.arc(vertices[index].x,vertices[index].y,1.8,0,Math.PI*2);context.fill();});
+}
+function rotateVertex(vertex,angleY,angleX){
+  const [x,y,z]=vertex,cosY=Math.cos(angleY),sinY=Math.sin(angleY),cosX=Math.cos(angleX),sinX=Math.sin(angleX);
+  const x1=x*cosY-z*sinY,z1=x*sinY+z*cosY;
+  return [x1,y*cosX-z1*sinX,y*sinX+z1*cosX];
+}
+const MODEL_EDGES=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const MODEL_PATHS=[];
+for(let axis=0;axis<4;axis++)for(let source=0;source<4;source++)for(let target=0;target<4;target++)if(axis!==source&&axis!==target&&source!==target)MODEL_PATHS.push({axis,direction:[source,target]});
+const MODEL_COLORS=[canvasColors.red,canvasColors.yellow,canvasColors.blue];
+function fibonacciSphere(count){
+  const points=[],golden=Math.PI*(3-Math.sqrt(5));
+  for(let index=0;index<count;index++){
+    const y=1-index/(count-1)*2,radius=Math.sqrt(Math.max(0,1-y*y)),angle=golden*index;
+    points.push([Math.cos(angle)*radius,y,Math.sin(angle)*radius]);
+  }
+  return points;
+}
+const PROJECTION_SAMPLES=fibonacciSphere(720),PROJECTION_CAP_COS=Math.cos(.22);
+const modelDynamics={phase:0,combo:0,colorIndex:0,axisIndex:0,direction:[1,2],cycleCount:0,trails:[],innerTrails:[],regions:[],lastTrailPhase:0,coverageOwners:new Array(PROJECTION_SAMPLES.length).fill(-1),coverageCounts:[0,0,0]};
+function normalizeVector(vector){const length=Math.hypot(vector[0],vector[1],vector[2])||1;return vector.map(value=>value/length);}
+function addVectors(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function scaleVector(vector,scale){return [vector[0]*scale,vector[1]*scale,vector[2]*scale];}
+function dotVectors(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function crossVectors(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+const INNER_SPHERE_RADIUS=1/3;
+const TETRA_BASE=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(normalizeVector);
+function rotateAroundAxis(vertex,axis,angle){
+  const cosine=Math.cos(angle),sine=Math.sin(angle);
+  return addVectors(addVectors(scaleVector(vertex,cosine),scaleVector(crossVectors(axis,vertex),sine)),scaleVector(axis,dotVectors(axis,vertex)*(1-cosine)));
+}
+function modelGeometry(phase){
+  const axis=TETRA_BASE[modelDynamics.axisIndex];
+  return {vertices:TETRA_BASE.map(vertex=>rotateVertex(rotateAroundAxis(vertex,axis,phase),.55,-.38))};
+}
+const CAMERA_Y=.42,CAMERA_X=-.3;
+const CAMERA_COS_Y=Math.cos(CAMERA_Y),CAMERA_SIN_Y=Math.sin(CAMERA_Y),CAMERA_COS_X=Math.cos(CAMERA_X),CAMERA_SIN_X=Math.sin(CAMERA_X);
+function projectModelPoint(point,cx,cy,radius){
+  const x=point[0]*CAMERA_COS_Y-point[2]*CAMERA_SIN_Y;
+  const z1=point[0]*CAMERA_SIN_Y+point[2]*CAMERA_COS_Y;
+  const y=point[1]*CAMERA_COS_X-z1*CAMERA_SIN_X;
+  const z=point[1]*CAMERA_SIN_X+z1*CAMERA_COS_X;
+  const perspective=3.6/(4-z);
+  return {x:cx+x*radius*perspective,y:cy+y*radius*perspective,z};
+}
+function buildSphereMesh(){
+  const segments=[],steps=48;
+  for(let meridian=0;meridian<10;meridian++){
+    const longitude=meridian/10*Math.PI*2;
+    for(let step=0;step<steps;step++){
+      const latA=-Math.PI/2+step/steps*Math.PI,latB=-Math.PI/2+(step+1)/steps*Math.PI;
+      segments.push({a:[Math.cos(latA)*Math.cos(longitude),Math.sin(latA),Math.cos(latA)*Math.sin(longitude)],b:[Math.cos(latB)*Math.cos(longitude),Math.sin(latB),Math.cos(latB)*Math.sin(longitude)]});
+    }
+  }
+  for(let ring=1;ring<7;ring++){
+    const latitude=-Math.PI/2+ring/7*Math.PI;
+    for(let step=0;step<64;step++){
+      const lonA=step/64*Math.PI*2,lonB=(step+1)/64*Math.PI*2;
+      segments.push({a:[Math.cos(latitude)*Math.cos(lonA),Math.sin(latitude),Math.cos(latitude)*Math.sin(lonA)],b:[Math.cos(latitude)*Math.cos(lonB),Math.sin(latitude),Math.cos(latitude)*Math.sin(lonB)]});
+    }
+  }
+  return segments;
+}
+const UNIT_SPHERE_MESH=buildSphereMesh();
+function sphericalCapTriangles(center,radius=INNER_SPHERE_RADIUS,capAngle=.58,segments=24){
+  const normal=normalizeVector(center),reference=Math.abs(normal[1])<.9?[0,1,0]:[1,0,0];
+  const u=normalizeVector(crossVectors(normal,reference)),v=crossVectors(normal,u);
+  const boundary=angle=>{
+    const radial=addVectors(scaleVector(u,Math.cos(angle)),scaleVector(v,Math.sin(angle)));
+    return scaleVector(normalizeVector(addVectors(scaleVector(normal,Math.cos(capAngle)),scaleVector(radial,Math.sin(capAngle)))),radius);
+  };
+  const triangles=[];
+  for(let index=0;index<segments;index++)triangles.push({a:scaleVector(normal,radius),b:boundary(index/segments*Math.PI*2),c:boundary((index+1)/segments*Math.PI*2)});
+  return triangles;
+}
+function slerpUnit(a,b,t){
+  const dot=Math.max(-1,Math.min(1,dotVectors(a,b))),angle=Math.acos(dot);
+  if(angle<.0001)return normalizeVector(addVectors(a,b));
+  const sin=Math.sin(angle);
+  return addVectors(scaleVector(a,Math.sin((1-t)*angle)/sin),scaleVector(b,Math.sin(t*angle)/sin));
+}
+function projectionRatios(){return modelDynamics.coverageCounts.map(count=>count/PROJECTION_SAMPLES.length);}
+function markProjectionCoverage(unit,colorIndex){
+  for(let index=0;index<PROJECTION_SAMPLES.length;index++){
+    if(modelDynamics.coverageOwners[index]<0&&dotVectors(PROJECTION_SAMPLES[index],unit)>=PROJECTION_CAP_COS){
+      modelDynamics.coverageOwners[index]=colorIndex;modelDynamics.coverageCounts[colorIndex]+=1;
+    }
+  }
+}
+function resetModelDynamics(){
+  modelDynamics.phase=0;modelDynamics.combo=0;modelDynamics.colorIndex=0;modelDynamics.axisIndex=0;modelDynamics.direction=[1,2];modelDynamics.cycleCount=0;
+  modelDynamics.trails=[];modelDynamics.innerTrails=[];modelDynamics.regions=[];modelDynamics.lastTrailPhase=0;
+  modelDynamics.coverageOwners.fill(-1);modelDynamics.coverageCounts=[0,0,0];
+}
+function advanceModel(delta){
+  const previousPhase=modelDynamics.phase,previous=modelGeometry(previousPhase),pair=modelDynamics.direction;
+  let nextPhase=previousPhase+delta*.56;
+  const completed=nextPhase>=Math.PI*2;
+  if(completed)nextPhase=Math.PI*2;
+  const current=modelGeometry(nextPhase),color=MODEL_COLORS[modelDynamics.colorIndex];
+  if(nextPhase-modelDynamics.lastTrailPhase>=.026||completed){
+    for(let index=0;index<4;index++)modelDynamics.trails.push({a:[...previous.vertices[index]],b:[...current.vertices[index]],color,directed:false});
+    const previousDirected=slerpUnit(previous.vertices[pair[0]],previous.vertices[pair[1]],previousPhase/(Math.PI*2));
+    const currentDirected=slerpUnit(current.vertices[pair[0]],current.vertices[pair[1]],nextPhase/(Math.PI*2));
+    modelDynamics.trails.push({a:previousDirected,b:currentDirected,color,directed:true});
+    modelDynamics.innerTrails.push({a:scaleVector(previousDirected,INNER_SPHERE_RADIUS),b:scaleVector(currentDirected,INNER_SPHERE_RADIUS),color,directed:true});
+    markProjectionCoverage(currentDirected,modelDynamics.colorIndex);
+    modelDynamics.lastTrailPhase=nextPhase;
+  }
+  modelDynamics.phase=nextPhase;
+  if(completed){
+    modelDynamics.cycleCount+=1;
+    if(modelDynamics.cycleCount>=2){
+      const center=normalizeVector(addVectors(current.vertices[pair[0]],current.vertices[pair[1]]));
+      modelDynamics.regions.push({center,color});modelDynamics.combo+=1;
+      if(modelDynamics.regions.length>24)modelDynamics.regions.shift();
+      const choices=MODEL_PATHS.filter(path=>!(path.axis===modelDynamics.axisIndex&&path.direction[0]===pair[0]&&path.direction[1]===pair[1]));
+      const next=choices[Math.floor(Math.random()*choices.length)];
+      modelDynamics.axisIndex=next.axis;modelDynamics.direction=next.direction;
+      modelDynamics.colorIndex=(modelDynamics.colorIndex+1+Math.floor(Math.random()*2))%3;
+      modelDynamics.cycleCount=0;
+    }
+    modelDynamics.phase=0;modelDynamics.lastTrailPhase=0;
+  }
+}
+function drawModel(delta,advance){
+  const fitted=fitCanvas(document.getElementById("modelCanvas"));if(!fitted)return;
+  const {context,width,height}=fitted;context.clearRect(0,0,width,height);
+  const cx=width*.38,cy=height*.52,radius=Math.min(height*.4,width*.13);
+  if(advance)advanceModel(delta);
+  const geometry=modelGeometry(modelDynamics.phase),pair=modelDynamics.direction,activeColor=MODEL_COLORS[modelDynamics.colorIndex];
+  const projectedVertices=geometry.vertices.map(vertex=>projectModelPoint(vertex,cx,cy,radius));
+  const travel=modelDynamics.phase/(Math.PI*2),activeUnit=slerpUnit(geometry.vertices[pair[0]],geometry.vertices[pair[1]],travel);
+  const outerItems=[];
+  const addLine=(a,b,kind,color="",directed=false)=>{const pa=projectModelPoint(a,cx,cy,radius),pb=projectModelPoint(b,cx,cy,radius);outerItems.push({a:pa,b:pb,kind,color,directed,z:pa.z+pb.z});};
+  UNIT_SPHERE_MESH.forEach(segment=>addLine(segment.a,segment.b,"mesh"));
+  modelDynamics.trails.forEach(segment=>addLine(segment.a,segment.b,"trail",segment.color,segment.directed));
+  const outerRegions=modelDynamics.regions.map(region=>({center:region.center,color:region.color,active:false})).concat({center:activeUnit,color:activeColor,active:true});
+  outerRegions.forEach(region=>sphericalCapTriangles(region.center,1,region.active?.28:.38,20).forEach(triangle=>{
+    const a=projectModelPoint(triangle.a,cx,cy,radius),b=projectModelPoint(triangle.b,cx,cy,radius),c=projectModelPoint(triangle.c,cx,cy,radius);
+    outerItems.push({kind:"region",a,b,c,z:a.z+b.z+c.z,color:region.color,active:region.active});
+  }));
+  for(let step=0;step<28;step++)addLine(slerpUnit(geometry.vertices[pair[0]],geometry.vertices[pair[1]],step/28),slerpUnit(geometry.vertices[pair[0]],geometry.vertices[pair[1]],(step+1)/28),"active",activeColor);
+  MODEL_EDGES.forEach(edge=>{const active=(edge[0]===pair[0]&&edge[1]===pair[1])||(edge[0]===pair[1]&&edge[1]===pair[0]);addLine(geometry.vertices[edge[0]],geometry.vertices[edge[1]],active?"tetraActive":"tetra",active?activeColor:"");});
+  outerItems.sort((a,b)=>a.z-b.z);
+  outerItems.forEach(item=>{
+    if(item.kind==="region"){
+      const alpha=item.z>0?(item.active?.09:.05):.012;
+      context.beginPath();context.moveTo(item.a.x,item.a.y);context.lineTo(item.b.x,item.b.y);context.lineTo(item.c.x,item.c.y);context.closePath();
+      context.globalAlpha=alpha;context.fillStyle=item.color;context.fill();context.globalAlpha=alpha*.3;context.fillStyle=canvasColors.paper;context.fill();return;
+    }
+    const front=item.a.z+item.b.z>0;let alpha=.16,widthLine=.55;
+    if(item.kind==="mesh")alpha=front?.15:.035;
+    if(item.kind==="trail"){alpha=item.directed?(front?.96:.18):(front?.4:.05);widthLine=item.directed?1.8:.9;}
+    if(item.kind==="active"){alpha=front?.95:.16;widthLine=1.55;}
+    if(item.kind==="tetra"){alpha=front?.72:.16;widthLine=.9;}
+    if(item.kind==="tetraActive"){alpha=front?.95:.22;widthLine=1.65;}
+    context.globalAlpha=alpha;context.strokeStyle=item.kind==="mesh"||item.kind==="tetra"?canvasColors.paper:item.color;
+    context.lineWidth=widthLine;context.beginPath();context.moveTo(item.a.x,item.a.y);context.lineTo(item.b.x,item.b.y);context.stroke();
+  });
+  context.globalAlpha=1;
+  const activeCenter=activeUnit;
+  const innerItems=[];
+  UNIT_SPHERE_MESH.forEach(segment=>{
+    const a=projectModelPoint(scaleVector(segment.a,INNER_SPHERE_RADIUS),cx,cy,radius),b=projectModelPoint(scaleVector(segment.b,INNER_SPHERE_RADIUS),cx,cy,radius);
+    innerItems.push({kind:"mesh",a,b,z:a.z+b.z});
+  });
+  modelDynamics.innerTrails.forEach(segment=>{
+    const a=projectModelPoint(segment.a,cx,cy,radius),b=projectModelPoint(segment.b,cx,cy,radius);
+    innerItems.push({kind:"trail",a,b,z:a.z+b.z,color:segment.color});
+  });
+  modelDynamics.coverageOwners.forEach((owner,index)=>{
+    if(owner<0)return;
+    const point=projectModelPoint(scaleVector(PROJECTION_SAMPLES[index],INNER_SPHERE_RADIUS),cx,cy,radius);
+    innerItems.push({kind:"coverage",a:point,z:point.z*2,color:MODEL_COLORS[owner]});
+  });
+  const regions=modelDynamics.regions.map(region=>({center:region.center,color:region.color,active:false})).concat({center:activeCenter,color:activeColor,active:true});
+  regions.forEach(region=>sphericalCapTriangles(region.center).forEach(triangle=>{
+    const a=projectModelPoint(triangle.a,cx,cy,radius),b=projectModelPoint(triangle.b,cx,cy,radius),c=projectModelPoint(triangle.c,cx,cy,radius);
+    innerItems.push({kind:"region",a,b,c,z:a.z+b.z+c.z,color:region.color,active:region.active});
+  }));
+  innerItems.sort((a,b)=>a.z-b.z);
+  innerItems.forEach(item=>{
+    const front=item.z>0;
+    if(item.kind==="mesh"){
+      context.globalAlpha=front?.25:.045;context.strokeStyle=canvasColors.paper;context.lineWidth=.5;
+      context.beginPath();context.moveTo(item.a.x,item.a.y);context.lineTo(item.b.x,item.b.y);context.stroke();
+    }else if(item.kind==="trail"){
+      context.globalAlpha=front?.9:.12;context.strokeStyle=item.color;context.lineWidth=1.35;
+      context.beginPath();context.moveTo(item.a.x,item.a.y);context.lineTo(item.b.x,item.b.y);context.stroke();
+    }else if(item.kind==="coverage"){
+      context.globalAlpha=front?.62:.04;context.fillStyle=item.color;
+      context.beginPath();context.arc(item.a.x,item.a.y,.85,0,Math.PI*2);context.fill();
+    }else{
+      const alpha=front?(item.active?.4:.29):.035;
+      context.beginPath();context.moveTo(item.a.x,item.a.y);context.lineTo(item.b.x,item.b.y);context.lineTo(item.c.x,item.c.y);context.closePath();
+      context.globalAlpha=alpha;context.fillStyle=item.color;context.fill();
+      context.globalAlpha=alpha*.35;context.fillStyle=canvasColors.paper;context.fill();
+    }
+  });
+  context.globalAlpha=1;
+  geometry.vertices.forEach((vertex,index)=>{
+    const tangent=projectModelPoint(scaleVector(vertex,-INNER_SPHERE_RADIUS),cx,cy,radius);
+    context.globalAlpha=tangent.z>0?.55:.09;context.fillStyle=canvasColors.paper;context.beginPath();context.arc(tangent.x,tangent.y,1.2,0,Math.PI*2);context.fill();
+  });
+  const labels=["Φ0","Φ1","Φ2","Φ4"];
+  projectedVertices.forEach((point,index)=>{
+    const active=index===pair[0]||index===pair[1],front=point.z>0;
+    context.globalAlpha=front?1:.38;context.fillStyle=active?activeColor:canvasColors.paper;
+    context.beginPath();context.arc(point.x,point.y,active?3:1.9,0,Math.PI*2);context.fill();
+    context.font='9px Consolas,"Noto Sans CJK SC",monospace';context.fillStyle=active?activeColor:canvasColors.dim;context.fillText(labels[index],point.x+5,point.y-5);
+  });
+  const tracer=projectModelPoint(activeUnit,cx,cy,radius),innerTracer=projectModelPoint(scaleVector(activeUnit,INNER_SPHERE_RADIUS),cx,cy,radius);
+  const previousUnit=slerpUnit(geometry.vertices[pair[0]],geometry.vertices[pair[1]],Math.max(0,travel-.025));
+  const previousTracer=projectModelPoint(previousUnit,cx,cy,radius),angle=Math.atan2(tracer.y-previousTracer.y,tracer.x-previousTracer.x);
+  context.globalAlpha=tracer.z>0?1:.45;context.strokeStyle=activeColor;context.fillStyle=activeColor;context.lineWidth=1.7;
+  context.beginPath();context.moveTo(previousTracer.x,previousTracer.y);context.lineTo(tracer.x,tracer.y);context.stroke();
+  if(Math.hypot(tracer.x-previousTracer.x,tracer.y-previousTracer.y)>1){
+    context.beginPath();context.moveTo(tracer.x,tracer.y);context.lineTo(tracer.x-Math.cos(angle-.48)*7,tracer.y-Math.sin(angle-.48)*7);context.moveTo(tracer.x,tracer.y);context.lineTo(tracer.x-Math.cos(angle+.48)*7,tracer.y-Math.sin(angle+.48)*7);context.stroke();
+  }
+  context.beginPath();context.arc(tracer.x,tracer.y,3.8,0,Math.PI*2);context.fill();
+  context.beginPath();context.arc(innerTracer.x,innerTracer.y,2.3,0,Math.PI*2);context.fill();context.globalAlpha=1;
+  const infoX=width*.69,lineHeight=Math.max(13,Math.min(17,height*.115));
+  let infoY=Math.max(30,height*.22);
+  context.font=`${width<430?9:10}px Consolas,"Noto Sans CJK SC",monospace`;
+  context.fillStyle=activeColor;context.fillText(`${labels[pair[0]]} → ${labels[pair[1]]}`,infoX,infoY);
+  context.fillStyle=canvasColors.dim;infoY+=lineHeight;
+  context.fillText(`轴 ${labels[modelDynamics.axisIndex]} · 段 ${Math.min(modelDynamics.cycleCount+1,2)} / 2`,infoX,infoY);infoY+=lineHeight;
+  context.fillText(`区域 ${modelDynamics.combo%6+1} / 6`,infoX,infoY);infoY+=lineHeight;
+  context.fillText("外R · 内R/3",infoX,infoY);infoY+=lineHeight;
+  context.fillStyle=activeColor;context.fillText(`2π ${Math.round(modelDynamics.phase/(Math.PI*2)*100)}%`,infoX,infoY);
+}
+function updateModelControl(){
+  const pauseButtons=[document.getElementById("modelToggle"),document.getElementById("modelLinkToggle"),document.getElementById("modelTriangleTop"),document.getElementById("modelTriangleBottom")];
+  const motionAvailable=settings.motion&&!reduceMotionQuery.matches;
+  pauseButtons.forEach(button=>{button.setAttribute("aria-pressed",String(modelPaused));button.setAttribute("aria-label",modelPaused?"继续动态模型":"暂停动态模型");});
+  document.getElementById("modelControlPanel").classList.toggle("paused",modelPaused||!motionAvailable);
+  const ratios=projectionRatios(),ratioIds=["modelRatioR","modelRatioY","modelRatioB"],labels=["R","Y","B"],counts=modelDynamics.coverageCounts,sampleCount=PROJECTION_SAMPLES.length;
+  ratios.forEach((ratio,index)=>{const element=document.getElementById(ratioIds[index]);element.textContent=`${labels[index]} ${ratio.toFixed(2)}`;element.title=`${labels[index]}：${counts[index]}/${sampleCount}=${ratio.toFixed(4)}`;});
+  const totalCount=counts.reduce((sum,count)=>sum+count,0),totalRatio=totalCount/sampleCount,totalElement=document.getElementById("modelCoverageTotal");
+  totalElement.textContent=`Σ ${totalRatio.toFixed(4)} · 当前 ${labels[modelDynamics.colorIndex]}`;totalElement.style.color=MODEL_COLORS[modelDynamics.colorIndex];
+  const maximum=Math.max(...ratios),covered=totalRatio>=.9999;
+  document.getElementById("modelTriangleTop").textContent=maximum>1/3?"▲":"△";
+  document.getElementById("modelTriangleBottom").textContent=maximum>2/3?"▼":"▽";
+  document.getElementById("modelReset").textContent=covered?"●":"○";
+}
+function toggleModelPause(){modelPaused=!modelPaused;updateModelControl();}
+function resetModelFromControl(){resetModelDynamics();modelPaused=false;updateModelControl();}
+["modelToggle","modelLinkToggle","modelTriangleTop","modelTriangleBottom"].forEach(id=>document.getElementById(id).addEventListener("click",toggleModelPause));
+document.getElementById("modelReset").addEventListener("click",resetModelFromControl);
+
+/* 动画循环 */
+function animate(now){
+  requestAnimationFrame(animate);
+  if(now-lastAnimationTime<30)return;
+  const delta=Math.min(.06,(now-lastAnimationTime)/1000||.033);lastAnimationTime=now;
+  const running=settings.motion&&!reduceMotionQuery.matches&&!document.hidden;
+  if(running){ambientTime+=delta;projectionTime+=delta;}
+  drawStars(ambientTime,running);drawModuleRain(delta,running);drawModel(delta,running&&!modelPaused);
+  updateModelControl();
+}
+let resizeTimer;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawBrand();initStars();updateReadingProgress();},120);});
+reduceMotionQuery.addEventListener?.("change",()=>{applySettings();updateModelControl();});
+
+/* 初始化 */
+try{
+  initStars();drawBrand();applySettings();renderSearch("");updateModelControl();
+  loadContentSources();
+  requestAnimationFrame(animate);
+  /* 隐藏静态占位，显示动态模型 */
+  const placeholder=document.querySelector(".sim-static");
+  if(placeholder)placeholder.style.display="none";
+}catch(error){console.error(error);}
+</script>
+</body>
+</html>
