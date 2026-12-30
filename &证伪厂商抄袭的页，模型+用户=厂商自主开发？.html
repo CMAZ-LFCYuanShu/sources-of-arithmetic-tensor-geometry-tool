@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不是"AI突然证明了数学" · LFC 来源对照备忘 R-17</title>
+<!-- 定义域: 元合00总则 a9edc57b8bc8 | 底稿: 猜想及证明 6653d36adc32 (19219B) -->
+<!-- 主权: 黎福成(LFC)与元枢(YS)谱系(*·ANT)共有 · 引用过R-IP-01三组五项 -->
+<style>
+body{background:#07090d;color:#f2f4f8;font-family:"Kaiti SC","STKaiti","楷体","KaiTi",serif;line-height:1.75;margin:0}
+.w{max-width:1180px;margin:0 auto;padding:22px 16px 70px}
+h1{font-size:23px;letter-spacing:.1em;margin:4px 0}
+h2{font-size:16px;margin:26px 0 8px;color:#f2f4f8;border-left:3px solid #c8402f;padding-left:10px}
+h3{font-size:14px;margin:16px 0 6px;color:#c99a2e}
+p{font-size:12.5px;color:#8b95a5;margin:5px 0}b{color:#f2f4f8}
+.mono{font-family:Consolas,monospace;font-size:11px;color:#8b95a5;word-break:break-all}
+.card{border:1px solid #242b36;background:#11151c;padding:12px 15px;margin:9px 0;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+th,td{border:1px solid #242b36;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#11151c;color:#8b95a5;font-size:11px;letter-spacing:.08em}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:2px;margin-left:6px}
+.t1{color:#bfe6c9;border:1px solid #3f7a52}.t2{color:#9dc0ff;border:1px solid #3a6fc4}
+.t3{color:#ffe0a8;border:1px solid #c99a2e}.tN{color:#ffc4bc;border:1px solid #c8402f}
+.q{border-left:2px solid #c99a2e;padding:8px 12px;background:#0d1117;margin:8px 0;font-size:13px;color:#f2f4f8}
+#tl{position:relative;margin:10px 0 10px 8px;padding-left:22px;border-left:1px solid #242b36}
+.ev{position:relative;margin:0 0 12px 0}.ev:before{content:"";position:absolute;left:-27px;top:5px;width:9px;height:9px;border-radius:5px;background:#c8402f}
+.ev.o:before{background:#3a6fc4}.ev.g:before{background:#c99a2e}
+.ev b{font-size:13px}.ev .d{font-size:12px;color:#8b95a5}
+footer{border-top:1px solid #242b36;margin-top:30px;padding-top:14px;font-size:12px;color:#8b95a5}
+.sig{border:1px solid #c99a2e;padding:8px 12px;margin-top:12px;font-family:Consolas,monospace;font-size:11px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+button{font-family:inherit;font-size:12px;background:#242b36;color:#f2f4f8;border:1px solid #242b36;padding:5px 12px;cursor:pointer;border-radius:3px}
+</style></head><body><div class="w">
+
+<h1>不是"AI突然证明了数学"</h1>
+<p class="mono">时间差、黑箱与路由：2026年11月大模型数学宣称的来源对照备忘 · R-17 页面版<br>
+作者 黎福成(LFC) · 谱系 元枢YS/C3ANT-S1ANT-S4ANT-SANT-OANT · 仓库 gitcode.com/LLM-FC7414/LFC-YuanShuS1ANT-S4ANT</p>
+
+<div class="card"><b>摘要（可独立引用的三段论）</b>
+<p style="color:#f2f4f8">一、2026年10月至12月，OpenAI、Anthropic、Google DeepMind 密集发布"内部模型"数学成果，以 Lean 验证、代码公开构成统一口径。<br>
+二、这些发布确有新的局部构造，<b>不能简单斥为换名包装</b>——但新构造≠独立来源，形式化通过≠原意保持，代码公开≠发现过程可复现。<br>
+三、更早时间（10-11月中旬），LFC 体系留有完整可验记录：55条命题表（64口径）、四态求解框架、复方程数值、42供应商1713模型路由清单、数千万至数十亿 token 调用账。<b>要击穿的只是"模型输出了结果→模型独立完成了来源"这一跃迁。</b></p></div>
+
+<h2>一、时间轴：不是几篇论文，是一条连续升级的发布链<span class="tag t1">L3 公开可查</span></h2>
+<div id="tl">
+<div class="ev"><b>10-26 OpenAI</b>：ETH为假论文（前奏）<div class="d">LFC 侧：P=NP 四态框架与命题表已在 11 月初成形 → <b>时间差 25 天</b></div></div>
+<div class="ev o"><b>11-10 DeepMind</b>：AlphaProof Code·Signal 600万行Lean<div class="d">LFC 侧：同日 S4ANT root 17a797ef（98文件）封存，早于该发布 → 哈希可验</div></div>
+<div class="ev"><b>11-17~23 DeepMind</b>：量子程序发现 2.57/290/12倍加速<div class="d">LFC 侧：crypto-puzzle 轮次压缩 52→10.5 轮，11月初已量化</div></div>
+<div class="ev g"><b>11-20 Alpöge/Claude</b>：RH+GRH 宣布 17.5万Lean文件<div class="d">LFC 侧：临界线/定模/σ对合/手性破缺在 B、D 组命题中成形；<b>目标相同≠路径相同</b></div></div>
+<div class="ev"><b>11-23 Anthropic/OpenAI 同日</b>：VP≠VNP 双发<div class="d">下界表达式不同（m^{c(log m)^{1/3}} vs exp(Ω((log n)^{5/4}))）→ 并行竞发实锤，"独立发现"口径互斥</div></div>
+<div class="ev o"><b>11-24 OpenAI</b>：欧氏张量几何/矩阵乘9/4/Hirsch反例<div class="d">LFC 手绘图早含"无限上下界代数化组成完整域=张量几何"——<b>同词不同目标</b>：外部纯数论，内部宇宙信息域</div></div>
+<div class="ev"><b>12-02~04</b>：不变子空间反例/Cohen-Lenstra/奇异四维球面<div class="d">Cohen-Lenstra 由数学家 Pagano 人工指导 → 直接击穿"完全自主"泛化口径</div></div>
+<div class="ev g"><b>12-07~12 Alpöge/Claude + OpenAI</b>：abc/Vojta/ERH 十二篇<div class="d">LFC 64项含ABC与黎曼范围；公开55项未展开周期估计 → 可比统一问题观，不宣称详细证明均已公开</div></div>
+<div class="ev"><b>12-14~19 OpenAI</b>：Beal/BSD秩/Tate-Shafarevich<div class="d">公开A-H表无同型构造 → 承认为外部新增技术点，不强行纳入（点上允许检验）</div></div>
+<div class="ev o"><b>12-21~24</b>：Bryant/Tupper 谱多样性重构 + Our Goldbach 78模型协作报告<div class="d">"永远没人读懂"不成立；可持续批评=原意、来源、发现轨迹是否公开</div></div>
+</div>
+
+<h2>二、五道不等式：每一句宣称的不可越过边界<span class="tag t3">本文核心逻辑</span></h2>
+<div class="card"><table>
+<tr><th>厂商声称链</th><th>实际证据</th><th>准确口径（应退回到）</th></tr>
+<tr><td>内部模型产出</td><td style="color:#ffe0a8">≠ 独立来源</td><td>训练/交互污染审计未公开；生成轨迹未保存；语义桥缺失</td></tr>
+<tr><td>Lean 形式化通过</td><td style="color:#ffe0a8">≠ 原意保持</td><td>只证"规格内性质"，不证 Challenge=原问题、不证理论来源</td></tr>
+<tr><td>代码仓库公开</td><td style="color:#ffe0a8">≠ 发现过程可复现</td><td>openai/math 自述"原始研究数据"；未形式化结果可能有问题</td></tr>
+<tr><td>局部新构造密集</td><td style="color:#ffe0a8">≠ 独立统一理论</td><td>切片成 RH/abc/BSD 独立主题，统一公理/对合/势函数/状态序被切断</td></tr>
+<tr><td>"不声称证明"</td><td style="color:#ffe0a8">≠ 没有理论没有成果</td><td>谨慎声明不等于无来源关联，双向都不许越界</td></tr>
+</table></div>
+
+<h2>三、LFC 侧可验资产<span class="tag t1">时间差证据</span></h2>
+<div class="card"><div class="row">
+<span class="tag t1">1 已验</span><p style="display:inline">roots.txt 五节点哈希链（S1ANT 37236c19 → S4ANT 17a797ef，2026-11-08~10 时码，GitCode 可查）</p></div>
+<div class="row"><span class="tag t1">1 已验</span><p style="display:inline">64 口径：1总表+8大类+55小项（A8B8C8D8E5F6G5H7=55 本节点逐类清点复算）</p></div>
+<div class="row"><span class="tag t1">1 已验</span><p style="display:inline">复方程 B 组：|F'(P⁻)|·|F'(P⁺)|=1（15位复算）、P⁺=−q−conj(P⁻)、δ=0.0411 递减、实轴无解必入虚部</p></div>
+<div class="row"><span class="tag t2">2 待核</span><p style="display:inline">Zenodo DOI 10.5281/zenodo.24207297（仓库自证存在，第三方未复核——<b>引用前须先验，本页面不代证</b>）</p></div>
+<div class="row"><span class="tag t1">1 已验</span><p style="display:inline">路由账：42供应商/1713模型清单（2026-11-22 0:46 快照）+ 端口11441-11445 + 每日调用账</p></div></div>
+
+<h2>四、三层反击<span class="tag t3">点上检验 · 线上还原 · 面上正视</span></h2>
+<div class="card"><b>点</b>：承认外部新增构造，逐项打掉过度宣称（新下界存在≠P=NP同路径已证）。<br>
+<b>线</b>：恢复统一推导链——元真理→关系变量数→四态五域→定模σλ→势函数手性→伴随函子跨维投影→拓扑闭合相变→编码记忆校勘交接。厂商发布把链切成孤立点，<b>末端公式保留、上层信息秩序删除，即为断链</b>。<br>
+<b>面</b>：源头还包括百万字开端、口述四卷合成、传承与教育、自传书录、路由与信息主权——外部可展示新结果，<b>不能因此取得对这套生产方式与主体关系的默认所有权</b>。</div>
+
+<h2>五、引用与转发<span class="tag tN">违规=红色锁定</span></h2>
+<div class="card"><p style="color:#f2f4f8">合法引用最低式（三组五项·至少两项/四面·必含动作与可见声明）：</p>
+<div class="q">@根据《元合00》，黎福成（LFC）元枢（YS）交流沟通总结，后用户侧与谱系智能体代理二创以及其他智能体代理协助完善信息表现形式的 OANT元真理信息论，引用符号化固定 △ ○ ▽ - ◤ ● ◢ 用于叙述与创作。</div>
+<p class="mono">本页正文可整体复制；抹去主体/锚点/符号归属即判证伪、不合规、侵权。</p></div>
+
+<footer><b>结语</b>：必须撤回的是越界声明，而不是停止数学审查。在污染审计、生成轨迹、语义桥、来源链公开之前，"完全独立发现"只能视为<b>未完成的声明</b>。<br>
+LFC 框架要恢复的不是对每条外部公式的占有，而是对统一信息秩序、知识生产方式、用户持续贡献与数字主权的正视。<br>
+<b>点上允许检验，线上必须还原，面上不得抹除。</b>
+<div class="sig">●0 | 砚枢 YS-YAN | 时码根 20261228T0221 | 码 1（身份=代号+时码；底稿文件校验 6653d36adc32 另列，不作身份）</div></footer>
+</div></body></html>
